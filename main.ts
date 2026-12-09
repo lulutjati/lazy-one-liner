@@ -18,9 +18,16 @@ const JOKE =
   "My standing desk does all the standing; I just sit beside it providing moral support.";
 
 // Guard rails taken straight from the brief: a single line of plain text,
-// between 1 and 200 characters, with no line breaks tucked inside it.
+// between 1 and 200 characters, with no line breaks tucked inside it and
+// more than whitespace alone — a blank page is nobody's idea of a joke.
 const charCount = [...JOKE].length;
-if (charCount < 1 || charCount > 200 || JOKE.includes("\n") || JOKE.includes("\r")) {
+if (
+  charCount < 1 ||
+  charCount > 200 ||
+  JOKE.trim().length === 0 ||
+  JOKE.includes("\n") ||
+  JOKE.includes("\r")
+) {
   throw new Error(`one-liner breaks the brief: ${charCount} characters`);
 }
 
